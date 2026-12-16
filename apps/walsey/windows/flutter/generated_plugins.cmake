@@ -4,6 +4,7 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   bluetooth_low_energy_windows
+  flutter_onnxruntime
   flutter_tts
   permission_handler_windows
   record_windows

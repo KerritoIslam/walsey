@@ -16,9 +16,11 @@ import '../features/devices/devices_page.dart';
 import '../features/home/home_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/studio/led_studio_page.dart';
+import '../features/wake_studio/wake_studio_page.dart';
 import '../state/activity_log.dart';
 import '../state/app_settings.dart';
 import '../ui/log_view.dart';
+import '../voice/wake_runtime.dart';
 
 /// Responsive application shell.
 ///
@@ -30,11 +32,16 @@ class WalseyShell extends StatefulWidget {
     required this.service,
     this.settings,
     this.activity,
+    this.wakeRuntime,
   });
 
   final LedConnectionService service;
   final AppSettingsService? settings;
   final ActivityLog? activity;
+
+  /// Verified installed wake model, resolved once at startup. The Assistant
+  /// page builds a fresh pipeline from it; `null` means no model is installed.
+  final WakeRuntime? wakeRuntime;
 
   @override
   State<WalseyShell> createState() => _WalseyShellState();
@@ -199,7 +206,16 @@ class _WalseyShellState extends State<WalseyShell> {
       compact: compact,
       activity: _activity,
       settings: _settings,
+      wakeRuntime: widget.wakeRuntime,
     ),
+    WalseyPage.wakeStudio => wakeStudioEnabled
+        ? WakeStudioPage(compact: compact)
+        : const Center(
+            child: Text(
+              'Wake Word Studio is disabled. Build with '
+              '--dart-define=WALSEY_WAKE_STUDIO=true to enable it.',
+            ),
+          ),
     WalseyPage.connect => ConnectPage(compact: compact),
     WalseyPage.automations => AutomationsPage(compact: compact),
     WalseyPage.activity => ActivityPage(
@@ -267,7 +283,7 @@ class _Sidebar extends StatelessWidget {
           ),
         ),
         const SizedBox(height: WalseySpacing.xxxl),
-        for (final page in sidebarPrimary)
+        for (final page in sidebarEntries)
           _SidebarButton(
             page: page,
             selected: selected == page,

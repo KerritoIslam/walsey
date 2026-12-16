@@ -1,0 +1,32 @@
+{
+  "signal": {
+    "components": [
+      [
+        0.3,
+        440.0
+      ],
+      [
+        0.2,
+        1234.0
+      ],
+      [
+        0.05,
+        3000.0
+      ]
+    ],
+    "sampleRate": 16000,
+    "samples": 20480
+  },
+  "spec": "wake-logmel-v1",
+  "shape": [
+    64,
+    128
+  ],
+  "dtype": "float32",
+  "sha256": "5a88e76e36cc7b1793c3a840a0ce9adf88f4d89e86897acf55d71d987ad609c7",
+  "samplesPreview": {
+    "mel0frame0": -19.87248992919922,
+    "mel63frame127": -14.818875312805176,
+    "mean": -18.3394775390625
+  }
+}

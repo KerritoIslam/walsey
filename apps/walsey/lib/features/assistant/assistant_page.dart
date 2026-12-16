@@ -14,6 +14,7 @@ import '../../state/app_settings.dart';
 import '../../voice/voice_plan_executor.dart';
 import '../../voice/voice_response_speaker.dart';
 import '../../voice/voice_session_controller.dart';
+import '../../voice/wake_runtime.dart';
 import '../../voice/android_wake_service.dart';
 
 enum _VoiceEngine { whisper, vosk }
@@ -29,6 +30,7 @@ class AssistantPage extends StatefulWidget {
     this.settings,
     this.recognizer,
     this.wakeLoop,
+    this.wakeRuntime,
     this.androidWakeService,
   });
 
@@ -56,6 +58,11 @@ class AssistantPage extends StatefulWidget {
   /// installed; the page then states that honestly instead of showing a fake
   /// "listening" control.
   final WakeCommandSource? wakeLoop;
+
+  /// Optional installed wake model. Each Assistant page creates its own
+  /// pipeline from it, because the session controller disposes the pipeline it
+  /// owns. `null` means no verified model is installed.
+  final WakeRuntime? wakeRuntime;
 
   final AndroidWakeService? androidWakeService;
 
@@ -157,7 +164,8 @@ class _AssistantPageState extends State<AssistantPage>
       interpreter: VoicePlanParser(conversation: _conversation),
       executor: widget.executor ?? VoicePlanExecutor(service: widget.service),
       speaker: _speaker,
-      wakeCommandLoop: widget.wakeLoop,
+      wakeCommandLoop:
+          widget.wakeLoop ?? widget.wakeRuntime?.createCommandLoop(),
       androidWakeService: widget.androidWakeService,
       onError: _logVoiceError,
       onLog: widget.service.log,
@@ -166,7 +174,7 @@ class _AssistantPageState extends State<AssistantPage>
     _refreshModel();
     // Warm the engine/model for hands-free use, but never start listening:
     // only the explicit "Start listening" button does that.
-    if (widget.wakeLoop != null) {
+    if (widget.wakeLoop != null || widget.wakeRuntime != null) {
       unawaited(_session.prewarmWakeWord().then((_) => _onChanged()));
     }
   }

@@ -1,0 +1,19 @@
+{
+  "minAcceptedPositives": 50,
+  "minSessions": 3,
+  "minNegativeSeconds": 600,
+  "minConfusableNegatives": 5,
+  "maxDuplicateRatio": 0.05,
+  "duplicateSimilarity": 0.995,
+  "minPositiveDurationSeconds": 0.35,
+  "maxPositiveDurationSeconds": 2.5,
+  "minHeldOutPositives": 5,
+  "minHeldOutNegativeSeconds": 30,
+  "maxClippingRatio": 0.01,
+  "maxSilenceRatio": 0.9,
+  "minRmsDbfs": -45.0,
+  "maxRmsDbfs": -3.0,
+  "minSampleRate": 16000,
+  "minDurationSpreadSeconds": 0.1,
+  "minRmsSpreadDb": 3.0
+}

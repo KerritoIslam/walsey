@@ -310,6 +310,30 @@ class _SettingsPageState extends State<SettingsPage> {
                 ],
               ),
             ),
+            if (wakeStudioEnabled)
+              WCard(
+                label: 'Developer tools',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'The Wake Word Studio records a personal "Walsey" '
+                      'dataset locally. It is a temporary development page, '
+                      'enabled with '
+                      '--dart-define=WALSEY_WAKE_STUDIO=true. Nothing is '
+                      'uploaded and the app never trains a model.',
+                      style: WalseyType.caption,
+                    ),
+                    const SizedBox(height: WalseySpacing.lg),
+                    OutlinedButton.icon(
+                      onPressed: () =>
+                          widget.onNavigate(WalseyPage.wakeStudio),
+                      icon: const Icon(Icons.graphic_eq, size: 18),
+                      label: const Text('Open Wake Word Studio'),
+                    ),
+                  ],
+                ),
+              ),
           ],
         ),
         const Text(

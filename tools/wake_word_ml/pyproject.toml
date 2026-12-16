@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "walsey-wake"
+version = "0.1.0"
+description = "Offline Walsey wake-word dataset validation, training and ONNX export"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = { text = "Proprietary" }
+dependencies = [
+  "numpy>=2.1",
+  "scipy>=1.14",
+]
+
+[project.optional-dependencies]
+train = [
+  "torch>=2.6",
+  "onnx>=1.17",
+  "onnxruntime>=1.20",
+]
+dev = [
+  "pytest>=8.3",
+]
+
+[project.scripts]
+walsey-wake = "walsey_wake.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["src", "tests"]

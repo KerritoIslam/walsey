@@ -10,12 +10,20 @@ import 'control/led_control_service.dart';
 import 'design/theme.dart';
 import 'state/activity_log.dart';
 import 'state/app_settings.dart';
+import 'voice/wake_runtime.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final settings = await AppSettingsService.load();
   final activity = await ActivityLog.load();
-  runApp(WalseyApp(settings: settings, activity: activity));
+  final wakeRuntime = await WakeRuntime.resolve();
+  runApp(
+    WalseyApp(
+      settings: settings,
+      activity: activity,
+      wakeRuntime: wakeRuntime,
+    ),
+  );
 }
 
 class WalseyApp extends StatefulWidget {
@@ -23,10 +31,12 @@ class WalseyApp extends StatefulWidget {
     super.key,
     required this.settings,
     required this.activity,
+    this.wakeRuntime,
   });
 
   final AppSettingsService settings;
   final ActivityLog activity;
+  final WakeRuntime? wakeRuntime;
 
   @override
   State<WalseyApp> createState() => _WalseyAppState();
@@ -85,6 +95,7 @@ class _WalseyAppState extends State<WalseyApp> {
           service: _service,
           settings: widget.settings,
           activity: widget.activity,
+          wakeRuntime: widget.wakeRuntime,
         ),
       );
     },

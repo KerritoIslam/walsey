@@ -23,20 +23,24 @@ class WhisperSpeechRecognizer extends EngineSpeechRecognizer {
     super.sampleRate = 16000,
     super.captureStopTimeout,
     super.platformSupported,
-  }) : super(
-          binding: SpeechEngineBinding(
-            name: 'Whisper',
-            spawn: WhisperSpeechEngine.spawn,
-            platformSupported: () => WhisperSpeechEngine.isSupportedPlatform,
-            modelFor: (language) => language.whisperModel,
-            nativeLibraryHint:
-                'The native whisper.cpp libraries could not be loaded. '
-                'Android builds ship them in the APK; Windows needs '
-                'whisper.dll and the ggml*.dll files next to the executable '
-                '(see tools/fetch_whisper_windows.ps1).',
-            downloadableModels: SpeechModel.all,
-          ),
-        );
+  }) : super(binding: engineBinding());
+
+  /// The Whisper engine description, shared with the hands-free pipeline.
+  ///
+  /// `BufferedSpeechRecognizer` decodes an already-captured command, so it needs
+  /// the same spawn/model rules as push-to-talk without owning the microphone.
+  static SpeechEngineBinding engineBinding() => SpeechEngineBinding(
+    name: 'Whisper',
+    spawn: WhisperSpeechEngine.spawn,
+    platformSupported: () => WhisperSpeechEngine.isSupportedPlatform,
+    modelFor: (language) => language.whisperModel,
+    nativeLibraryHint:
+        'The native whisper.cpp libraries could not be loaded. '
+        'Android builds ship them in the APK; Windows needs '
+        'whisper.dll and the ggml*.dll files next to the executable '
+        '(see tools/fetch_whisper_windows.ps1).',
+    downloadableModels: SpeechModel.all,
+  );
 
   /// Convenience constructor for the app.
   factory WhisperSpeechRecognizer.platform({
